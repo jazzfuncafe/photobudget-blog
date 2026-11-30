@@ -36,6 +36,7 @@ function parse(file) {
   for (const k of ['title', 'description', 'slug', 'date', 'topic']) if (!meta[k]) throw new Error(`${file}: нет поля ${k}`);
   meta.updated ||= meta.date;
   if (/[ёЁ]|—/.test(raw)) throw new Error(`${file}: есть «ё» или длинное тире`);
+  if (/\n#{2,3} [^\n]*\s*$/.test(m[2])) throw new Error(`${file}: статья обрывается на заголовке`);
   return { ...meta, body: m[2] };
 }
 
